@@ -1,5 +1,6 @@
 import { getPath, toInput, type Field } from "@/lib/admin";
 import ImageField from "./ImageField";
+import RangeField from "./RangeField";
 
 /** Renders a schema-driven form body for the control panel. */
 export default function Fields({ fields, values }: { fields: Field[]; values: Record<string, unknown> }) {
@@ -9,6 +10,13 @@ export default function Fields({ fields, values }: { fields: Field[]; values: Re
         const val = toInput(f, getPath(values, f.name));
         const wide = f.type === "textarea" || f.type === "lines" || f.type === "pairs";
         const ltr = /href|url|slug|code|email|whatsapp|phone|social|nameEn|en$|suffix/.test(f.name);
+        if (f.type === "range") return (
+          <div key={f.name} className="block">
+            <span className="a-label">{f.label}</span>
+            <RangeField name={f.name} value={val === "" ? f.def ?? 0 : Number(val)} min={f.min ?? 0} max={f.max ?? 100} />
+            {f.hint && <span className="a-hint">{f.hint}</span>}
+          </div>
+        );
         if (f.type === "image") return (
           <div key={f.name} className="block">
             <span className="a-label">{f.label}</span>

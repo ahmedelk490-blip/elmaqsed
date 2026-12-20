@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
+import { getLocalContent } from "@/lib/content";
+import { lookOf } from "@/lib/types";
 
 /** Top block for inner pages: title column beside the brand photo in its own frame, so text never sits on the photo. */
-export default function PageHero({ eyebrow, title, text, image, children }: { eyebrow: string; title: string; text?: string; image?: string; children?: React.ReactNode }) {
+export default async function PageHero({ eyebrow, title, text, image, children }: { eyebrow: string; title: string; text?: string; image?: string; children?: React.ReactNode }) {
+  const look = lookOf((await getLocalContent()).images?.look);
   return (
     <section className="relative overflow-hidden pt-[84px]">
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
@@ -16,8 +19,8 @@ export default function PageHero({ eyebrow, title, text, image, children }: { ey
         </Reveal>
         {image && (
           <div className="ph-frame relative aspect-[16/11] overflow-hidden md:aspect-[21/9] lg:aspect-[16/11] rounded-[2rem] border border-white/10">
-            <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 42vw, 100vw" className="kenburns object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/75 via-transparent to-transparent" />
+            <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 42vw, 100vw" className="kenburns object-cover" style={{ filter: look.pagesFilter }} />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" style={{ opacity: look.pagesDim }} />
             <span className="ph-tag" dir="ltr">ELMAQSED · {eyebrow}</span>
           </div>
         )}

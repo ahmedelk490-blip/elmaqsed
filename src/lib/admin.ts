@@ -1,6 +1,6 @@
 // Admin schemas: which fields each collection / single document exposes in the control panel.
-export type FieldType = "text" | "textarea" | "number" | "select" | "lines" | "pairs" | "image";
-export type Field = { name: string; label: string; type?: FieldType; options?: string[]; hint?: string; required?: boolean };
+export type FieldType = "text" | "textarea" | "number" | "select" | "lines" | "pairs" | "image" | "range";
+export type Field = { name: string; label: string; type?: FieldType; options?: string[]; hint?: string; required?: boolean; min?: number; max?: number; def?: number };
 export type Coll = { label: string; single: string; title: string; fields: Field[] };
 
 const t = (name: string, label: string, extra: Partial<Field> = {}): Field => ({ name, label, ...extra });
@@ -65,6 +65,16 @@ export const singles: Record<string, { label: string; fields: Field[] }> = {
       t("services", "صورة صفحة الخدمات", { type: "image" }), t("destinations", "صورة صفحة الوجهات", { type: "image" }),
       t("process", "صورة صفحة خطوات العمل", { type: "image" }), t("about", "صورة صفحة من نحن", { type: "image" }),
       t("faq", "صورة صفحة الأسئلة", { type: "image" }), t("contact", "صورة صفحة التواصل", { type: "image" }),
+      t("look.heroDim", "تعتيم صورة الرئيسية", { type: "range", min: 0, max: 100, def: 50, hint: "أقل = الصورة أوضح وألمع، أعلى = الكلام أوضح فوقها" }),
+      t("look.heroBright", "سطوع صورة الرئيسية", { type: "range", min: 60, max: 160, def: 105 }),
+      t("look.heroSat", "قوة ألوان صورة الرئيسية", { type: "range", min: 40, max: 180, def: 110 }),
+      t("look.heroContrast", "تباين صورة الرئيسية", { type: "range", min: 70, max: 150, def: 105 }),
+      t("look.heroGlow", "الإضاءة الزرقاء فوق الصورة", { type: "range", min: 0, max: 100, def: 100, hint: "0 = بدون إضاءة ملونة" }),
+      t("look.heroPos", "الجزء الظاهر من صورة الرئيسية", { type: "select", options: ["وسط", "أعلى", "أسفل", "يمين", "يسار"] }),
+      t("look.heroMotion", "حركة تقريب بطيئة للصورة", { type: "select", options: ["تشغيل", "إيقاف"] }),
+      t("look.pagesBright", "سطوع صور باقي الصفحات", { type: "range", min: 60, max: 160, def: 100 }),
+      t("look.pagesSat", "قوة ألوان صور باقي الصفحات", { type: "range", min: 40, max: 180, def: 100 }),
+      t("look.pagesDim", "تعتيم أسفل صور باقي الصفحات", { type: "range", min: 0, max: 100, def: 75 }),
     ],
   },
   about: {
@@ -90,6 +100,7 @@ export function toInput(f: Field, v: unknown): string {
 export function fromInput(f: Field, raw: FormDataEntryValue | null): unknown {
   const v = String(raw ?? "").trim();
   if (f.type === "number") return Number(v) || 0;
+  if (f.type === "range") return v === "" ? f.def : Number(v);
   if (f.type === "lines") return v.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
   if (f.type === "pairs") return v.split(/\r?\n/).map((l) => l.split("|")).filter((p) => p[0]?.trim()).map(([a, b]) => ({ title: a.trim(), text: (b || "").trim() }));
   return v;

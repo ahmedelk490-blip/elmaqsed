@@ -14,10 +14,27 @@ export type Why = { title: string; text: string };
 export type Faq = { q: string; a: string; cat: string };
 export type Testimonial = { name: string; city: string; visa: string; text: string };
 export type About = { title: string; intro: string; story: string[]; values: { title: string; text: string }[] };
+// How the photos look, set from the control panel (numbers are percentages)
+export type Look = { heroDim?: number; heroBright?: number; heroSat?: number; heroContrast?: number; heroGlow?: number; heroPos?: string; heroMotion?: string; pagesBright?: number; pagesSat?: number; pagesDim?: number };
+const POS: Record<string, string> = { "وسط": "50% 50%", "أعلى": "50% 15%", "أسفل": "50% 85%", "يمين": "85% 50%", "يسار": "15% 50%" };
+const n = (v: number | undefined, d: number) => (typeof v === "number" && !Number.isNaN(v) ? v : d);
+/** Ready-to-use values for the photos, with the defaults when nothing was set. */
+export function lookOf(l: Look = {}) {
+  const dim = n(l.heroDim, 50) / 50, glow = n(l.heroGlow, 100) / 100, a = (x: number) => Math.min(0.98, x * dim).toFixed(3);
+  return {
+    heroFilter: `brightness(${n(l.heroBright, 105) / 100}) saturate(${n(l.heroSat, 110) / 100}) contrast(${n(l.heroContrast, 105) / 100})`,
+    heroOverlay: `linear-gradient(180deg,rgba(11,31,57,${a(0.5)}) 0%,rgba(11,31,57,${a(0.62)}) 35%,rgba(11,31,57,${a(0.8)}) 70%,#0b1f39 100%)`,
+    glow,
+    heroPos: POS[l.heroPos ?? ""] ?? "50% 50%",
+    heroMotion: l.heroMotion !== "إيقاف",
+    pagesFilter: `brightness(${n(l.pagesBright, 100) / 100}) saturate(${n(l.pagesSat, 100) / 100})`,
+    pagesDim: n(l.pagesDim, 75) / 100,
+  };
+}
 export type Content = {
   site: Site; nav: NavItem[]; stats: Stat[]; services: Service[]; steps: Step[]; countries: Country[];
   why: Why[]; faq: Faq[]; testimonials: Testimonial[]; about: About; esim: EsimDest[];
-  images?: Partial<Record<"hero" | "services" | "destinations" | "process" | "about" | "faq" | "contact", string>>;
+  images?: Partial<Record<"hero" | "services" | "destinations" | "process" | "about" | "faq" | "contact", string>> & { look?: Look };
 };
 
 export const waLink = (whatsapp: string, msg = "السلام عليكم، أرغب في استشارة بخصوص تأشيرة السفر") =>
