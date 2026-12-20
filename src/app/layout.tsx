@@ -4,6 +4,7 @@ import "flag-icons/css/flag-icons.min.css";
 import "./globals.css";
 import { getLocalContent } from "@/lib/content";
 import { getLang } from "@/lib/i18n";
+import { DEFAULT_TITLE, DEFAULT_TITLE_EN, HOME_DESC, HOME_DESC_EN } from "@/lib/seo";
 
 // Alexandria: one geometric Arabic family for the whole site (closest free match to the brand's Co Headline)
 const alex = Alexandria({ variable: "--font-alex", subsets: ["arabic", "latin"], weight: ["300", "400", "500", "600", "700", "800"] });
@@ -15,9 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
   try { base = new URL(site.url); } catch { base = undefined; }
   return {
     metadataBase: base,
-    title: { default: lang === "en" ? `${site.nameEn} | Travel Visa Consulting` : `${site.name} | استشارات تأشيرات السفر`, template: `%s | ${lang === "en" ? site.nameEn : site.name}` },
-    description: site.description,
-    openGraph: { title: `${site.name} ${site.nameEn}`, description: site.description, locale: lang === "en" ? "en_US" : "ar_SA", type: "website", siteName: site.name },
+    title: { default: lang === "en" ? DEFAULT_TITLE_EN : DEFAULT_TITLE, template: `%s | ${lang === "en" ? site.nameEn : site.name}` },
+    description: lang === "en" ? HOME_DESC_EN : HOME_DESC,
+    openGraph: { title: lang === "en" ? DEFAULT_TITLE_EN : DEFAULT_TITLE, description: lang === "en" ? HOME_DESC_EN : HOME_DESC, locale: lang === "en" ? "en_US" : "ar_SA", alternateLocale: lang === "en" ? ["en_AE"] : ["ar_AE"], type: "website", siteName: site.name },
   };
 }
 

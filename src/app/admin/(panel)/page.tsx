@@ -39,6 +39,10 @@ export default async function Dashboard() {
           <h2 className="font-bold">إعدادات الموقع</h2>
           <p className="mt-1 text-sm text-slate-500">الاسم، أرقام التواصل، السجل التجاري، نص الفوتر وإخلاء المسؤولية.</p>
         </Link>
+        <Link href="/admin/single/images" className="a-card p-6 transition-shadow hover:shadow-md">
+          <h2 className="font-bold">صور الموقع</h2>
+          <p className="mt-1 text-sm text-slate-500">ارفع صورة الصفحة الرئيسية وصور الصفحات من جهازك. صور الوجهات والخدمات من صفحاتها.</p>
+        </Link>
         <Link href="/admin/single/about" className="a-card p-6 transition-shadow hover:shadow-md">
           <h2 className="font-bold">صفحة من نحن</h2>
           <p className="mt-1 text-sm text-slate-500">القصة، المقدمة، والقيم.</p>

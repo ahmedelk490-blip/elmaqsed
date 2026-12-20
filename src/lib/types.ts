@@ -17,6 +17,7 @@ export type About = { title: string; intro: string; story: string[]; values: { t
 export type Content = {
   site: Site; nav: NavItem[]; stats: Stat[]; services: Service[]; steps: Step[]; countries: Country[];
   why: Why[]; faq: Faq[]; testimonials: Testimonial[]; about: About; esim: EsimDest[];
+  images?: Partial<Record<"hero" | "services" | "destinations" | "process" | "about" | "faq" | "contact", string>>;
 };
 
 export const waLink = (whatsapp: string, msg = "السلام عليكم، أرغب في استشارة بخصوص تأشيرة السفر") =>

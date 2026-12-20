@@ -6,13 +6,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import BgImage from "./BgImage";
 import HeroSearch from "./HeroSearch";
-import { useT } from "./ContentProvider";
+import { useContent, useT } from "./ContentProvider";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 /** Hero: the headline and the search box for a visa, a hotel, an eSIM or a package. */
 export default function Hero() {
   const t = useT();
+  const hero = useContent().images?.hero || "/img/p05.jpg";
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -41,10 +42,10 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden pt-[84px] lg:min-h-0 lg:items-start lg:pb-20 lg:pt-[108px]">
-      <BgImage src="/img/p05.jpg" priority kenburns overlay="bg-[linear-gradient(180deg,rgba(11,31,57,.76)_0%,rgba(11,31,57,.96)_30%,rgba(11,31,57,.985)_62%,#0b1f39_100%)]" />
-      <div className="orb absolute left-[10%] top-[16%] h-72 w-72 rounded-full bg-sky/25 blur-[90px]" />
-      <div className="orb absolute right-[8%] top-[52%] h-96 w-96 rounded-full bg-[#1d4f8f]/40 blur-[110px]" />
-      <div className="orb absolute -bottom-[10%] left-[38%] h-80 w-80 rounded-full bg-white/10 blur-[100px]" />
+      <BgImage src={hero} priority kenburns overlay="bg-[linear-gradient(180deg,rgba(11,31,57,.5)_0%,rgba(11,31,57,.62)_35%,rgba(11,31,57,.8)_70%,#0b1f39_100%)]" />
+      <div className="orb absolute left-[10%] top-[16%] h-72 w-72 rounded-full bg-sky/15 blur-[90px]" />
+      <div className="orb absolute right-[8%] top-[52%] h-96 w-96 rounded-full bg-[#1d4f8f]/25 blur-[110px]" />
+      <div className="orb absolute -bottom-[10%] left-[38%] h-80 w-80 rounded-full bg-white/5 blur-[100px]" />
       <div className="grid-bg absolute inset-0 opacity-70" />
       <div className="pointer-events-none absolute inset-x-0 bottom-[-10%] h-[58%]" aria-hidden="true">
         {[0, 1, 2].map((i) => <span key={i} className="ripple-ring" style={{ animationDelay: `${i * 2.8}s` }} />)}
@@ -57,11 +58,11 @@ export default function Hero() {
           <span className="grad-text">{t("لوجهتك الصحيحة", "to the right destination")}</span>
         </h1>
         <p data-h className="mt-4 max-w-2xl text-[15px] leading-7 text-mist/85 md:mt-4 md:text-lg md:leading-8">
-          {t("استشارات تأشيرات السفر وتجهيز الطلبات باحترافية: نقيّم ملفك بصدق، نجهّز مستنداتك بدقة، ونرافقك خطوة بخطوة حتى تصل إلى مقصدك.", "Professional visa consulting and application preparation: we assess your file honestly, prepare your documents with care, and stay with you step by step until you reach your destination.")}
+          {t("المقصد شركة سياحة وسفر في السعودية والإمارات: باقات سياحية، حجز فنادق، تأجير سيارات، توصيل المطار، شرائح eSIM وتأشيرات سفر، ونرافقك خطوة بخطوة حتى تصل إلى مقصدك.", "ELMAQSED is a travel and tourism company in Saudi Arabia and the UAE: holiday packages, hotels, car rental, airport transfers, eSIM and visas, with you step by step until you reach your destination.")}
         </p>
         <div data-h className="mt-7 w-full min-w-0 max-w-5xl md:mt-6 xl:max-w-6xl"><HeroSearch /></div>
         <ul data-h className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-mist/70">
-          <li>{t("✓ شركة استشارية مرخصة", "✓ Licensed consultancy")}</li>
+          <li>{t("✓ شركة سياحة وسفر مرخصة", "✓ Licensed travel company")}</li>
           <li>{t("✓ رد خلال 24 ساعة", "✓ Reply within 24 hours")}</li>
           <li>{t("✓ رسوم واضحة قبل البدء", "✓ Clear fees before you start")}</li>
         </ul>

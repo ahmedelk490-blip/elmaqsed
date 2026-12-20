@@ -15,12 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const t = await getT();
-  const { site } = await getLocalContent();
+  const { site, images } = await getLocalContent();
   const { calls, chats } = contactLines(site);
   const card = "card flex items-center justify-between gap-4 p-5";
   return (
     <>
-      <PageHero image="/img/p14.jpg" eyebrow="Contact" title={t("ابدأ من هنا", "Start here")} text={t("ثلاث خطوات قصيرة وتصلنا رسالتك جاهزة على واتساب. الاستشارة الأولى مجانية بلا التزام.", "Three short steps and your message reaches us ready on WhatsApp. The first consultation is free, with no commitment.")} />
+      <PageHero image={images?.contact || "/img/p14.jpg"} eyebrow="Contact" title={t("ابدأ من هنا", "Start here")} text={t("ثلاث خطوات قصيرة وتصلنا رسالتك جاهزة على واتساب. الاستشارة الأولى مجانية بلا التزام.", "Three short steps and your message reaches us ready on WhatsApp. The first consultation is free, with no commitment.")} />
       <section className="pb-24">
         <div className="container-x grid gap-10 lg:grid-cols-[1.1fr_.9fr]">
           <Suspense fallback={<div className="card h-80" />}><ApplyFlow /></Suspense>

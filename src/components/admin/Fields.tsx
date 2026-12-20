@@ -1,4 +1,5 @@
 import { getPath, toInput, type Field } from "@/lib/admin";
+import ImageField from "./ImageField";
 
 /** Renders a schema-driven form body for the control panel. */
 export default function Fields({ fields, values }: { fields: Field[]; values: Record<string, unknown> }) {
@@ -8,6 +9,13 @@ export default function Fields({ fields, values }: { fields: Field[]; values: Re
         const val = toInput(f, getPath(values, f.name));
         const wide = f.type === "textarea" || f.type === "lines" || f.type === "pairs";
         const ltr = /href|url|slug|code|email|whatsapp|phone|social|nameEn|en$|suffix/.test(f.name);
+        if (f.type === "image") return (
+          <div key={f.name} className="block">
+            <span className="a-label">{f.label}</span>
+            <ImageField name={f.name} value={val} />
+            {f.hint && <span className="a-hint">{f.hint}</span>}
+          </div>
+        );
         return (
           <label key={f.name} className={`block ${wide ? "lg:col-span-2" : ""}`}>
             <span className="a-label">{f.label}{f.required && <span className="text-red-500"> *</span>}</span>

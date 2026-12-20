@@ -84,7 +84,7 @@ export default async function CountryPage({ params }: PageProps<"/visa/[slug]">)
               <Image src={o.img} alt={o.name} fill sizes="250px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="font-serif text-[11px] tracking-[.25em] text-sky-2">{o.en.toUpperCase()}</p>
+                <p className="font-serif text-xs tracking-[.25em] rtl:tracking-normal text-sky-2">{o.en.toUpperCase()}</p>
                 <h3 className="mt-1 text-xl font-bold">{o.name}</h3>
               </div>
             </Link>
@@ -105,7 +105,7 @@ export default async function CountryPage({ params }: PageProps<"/visa/[slug]">)
           { "@type": "ListItem", position: 2, name: tr("الوجهات", "Destinations"), item: `${site.url}/destinations` },
           { "@type": "ListItem", position: 3, name: tr(`تأشيرة ${c.name}`, `${c.name} visa`), item: `${site.url}/visa/${c.slug}` },
         ] },
-        { "@type": "Service", name: tr(`استشارات تأشيرة ${c.name}`, `${c.name} visa consulting`), serviceType: "Visa consulting", description: c.note, areaServed: "SA", provider: { "@type": "TravelAgency", name: site.name, url: site.url } },
+        { "@type": "Service", name: tr(`استشارات تأشيرة ${c.name}`, `${c.name} visa consulting`), serviceType: "Visa consulting", description: c.note, areaServed: ["SA", "AE"], provider: { "@type": "TravelAgency", name: site.name, url: site.url } },
       ] }) }} />
       <FAQ compact />
     </div>

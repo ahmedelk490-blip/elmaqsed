@@ -14,10 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ServicesPage() {
   const t = await getT();
-  const { services, site } = await getLocalContent();
+  const { services, site, images } = await getLocalContent();
   return (
     <>
-      <PageHero image="/img/p03.jpg" eyebrow="Services" title={t("ست خدمات… ملف واحد مكتمل", "Six services… one complete file")} text={t("كل خدمة تغلق ثغرة من الثغرات التي تسبب الرفض. اطلبها منفردة أو كحزمة كاملة من الاستشارة حتى الجواز.", "Each service closes one of the gaps that cause refusals. Order them one by one or as a full package, from consultation to passport.")}>
+      <PageHero image={images?.services || "/img/p03.jpg"} eyebrow="Services" title={t("ست خدمات… ملف واحد مكتمل", "Six services… one complete file")} text={t("كل خدمة تغلق ثغرة من الثغرات التي تسبب الرفض. اطلبها منفردة أو كحزمة كاملة من الاستشارة حتى الجواز.", "Each service closes one of the gaps that cause refusals. Order them one by one or as a full package, from consultation to passport.")}>
         <div data-r className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {services.map((s, i) => <a key={s.title} href={`#s${i + 1}`} className="svc-jump"><span className="font-serif text-sky-2">0{i + 1}</span>{s.title}</a>)}
         </div>

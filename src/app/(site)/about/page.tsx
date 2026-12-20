@@ -9,15 +9,15 @@ import SymbolConverge from "@/components/SymbolConverge";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return pageMeta({ lang: await getLang(), path: "/about", title: t("من نحن", "About us"), description: t("قصة المقصد: شركة سعودية مرخصة لاستشارات تأشيرات السفر، وفلسفة الاتجاه والوصول التي بُنيت عليها العلامة.", "The story of ELMAQSED: a licensed Saudi visa consulting company, and the idea of direction and arrival the brand is built on.") });
+  return pageMeta({ lang: await getLang(), path: "/about", title: t("من نحن", "About us"), description: t("قصة المقصد: شركة سياحة وسفر مرخصة تخدم عملاءها في السعودية والإمارات، وفلسفة الاتجاه والوصول التي بُنيت عليها العلامة.", "The story of ELMAQSED: a licensed travel and tourism company serving Saudi Arabia and the UAE, and the idea of direction and arrival behind the brand.") });
 }
 
 export default async function AboutPage() {
   const t = await getT();
-  const { about, site, why } = await getLocalContent();
+  const { about, site, why, images } = await getLocalContent();
   return (
     <>
-      <PageHero image="/img/p07.jpg" eyebrow="About Elmaqsed" title={about.title} text={about.intro} />
+      <PageHero image={images?.about || "/img/p07.jpg"} eyebrow="About Elmaqsed" title={about.title} text={about.intro} />
       <section className="py-16 md:py-24">
         <div className="container-x grid items-center gap-16 lg:grid-cols-2">
           <SymbolConverge />

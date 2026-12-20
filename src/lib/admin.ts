@@ -1,5 +1,5 @@
 // Admin schemas: which fields each collection / single document exposes in the control panel.
-export type FieldType = "text" | "textarea" | "number" | "select" | "lines" | "pairs";
+export type FieldType = "text" | "textarea" | "number" | "select" | "lines" | "pairs" | "image";
 export type Field = { name: string; label: string; type?: FieldType; options?: string[]; hint?: string; required?: boolean };
 export type Coll = { label: string; single: string; title: string; fields: Field[] };
 
@@ -15,7 +15,7 @@ export const collections: Record<string, Coll> = {
       t("kind", "نوع التقديم", { type: "select", options: ["سفارة", "إلكترونية", "مركز تأشيرات"] }),
       t("group", "التصنيف", { type: "select", options: ["", "شنغن", "للمقيمين"] }), t("price", "السعر (اختياري)", { hint: "مثل: 450 ريال. يظهر في صفحة الوجهة ونموذج الطلب" }),
       t("time", "المدة التقريبية", { hint: "لا تظهر على الموقع حالياً" }),
-      t("img", "صورة الوجهة", { hint: "رابط صورة https://... أو مسار مثل /img/p06.jpg" }),
+      t("img", "صورة الوجهة", { type: "image", hint: "ارفع صورة من جهازك أو اكتب مسار صورة" }),
       t("types", "أنواع التأشيرة", { type: "lines", hint: "سطر لكل نوع" }),
       t("reqs", "المستندات المطلوبة", { type: "lines", hint: "سطر لكل مستند" }),
       t("note", "نبذة قصيرة", { type: "textarea" }),
@@ -30,7 +30,7 @@ export const collections: Record<string, Coll> = {
     fields: [
       t("title", "العنوان", { required: true }),
       t("icon", "الأيقونة", { type: "select", options: ["compass", "docs", "form", "calendar", "letter", "shield"] }),
-      t("img", "صورة الخدمة", { type: "select", options: ["/img/p03.jpg", "/img/p04.jpg", "/img/p05.jpg", "/img/p06.jpg", "/img/p07.jpg", "/img/p08.jpg", "/img/p09.jpg", "/img/p10.jpg", "/img/p11.jpg", "/img/p12.jpg", "/img/p13.jpg", "/img/p14.jpg", "/img/p15.jpg"] }),
+      t("img", "صورة الخدمة", { type: "image", hint: "ارفع صورة من جهازك أو اختر مساراً مثل /img/p03.jpg" }),
       t("text", "الوصف", { type: "textarea" }), t("bullets", "ماذا تشمل الخدمة", { type: "lines", hint: "سطر لكل بند" }),
     ],
   },
@@ -49,13 +49,22 @@ export const singles: Record<string, { label: string; fields: Field[] }> = {
   site: {
     label: "إعدادات الموقع",
     fields: [
-      t("name", "اسم الشركة"), t("nameEn", "الاسم بالإنجليزي"), t("tagline", "الشعار النصي"), t("description", "وصف الموقع (SEO)", { type: "textarea" }),
+      t("name", "اسم الشركة"), t("nameEn", "الاسم بالإنجليزي"), t("tagline", "الشعار النصي"), t("description", "وصف مختصر للشركة", { type: "textarea", hint: "وصف محركات البحث ثابت في الكود: شركة سياحة وسفر في السعودية والإمارات" }),
       t("url", "رابط الموقع", { hint: "https://..." }), t("whatsapp", "رقم واتساب (الأساسي)", { hint: "بصيغة دولية بدون + مثل 9665xxxxxxxx. يُستخدم في كل أزرار واتساب بالموقع" }), t("whatsapp2", "رقم واتساب الثاني", { hint: "اختياري، مثل 9715xxxxxxxx للإمارات. زر واتساب العائم يعرض الرقمين جنب بعض بعلم كل دولة؛ اتركه فارغاً لإخفائه" }),
       t("phone", "رقم الاتصال", { hint: "مثل +966 50 000 0000. يُستخدم في زر الاتصال على الموبايل وكل روابط الاتصال" }), t("phone2", "رقم الاتصال الثاني", { hint: "اختياري، مثل +971 50 000 0000 للإمارات. زر الاتصال العائم يعرض الرقمين جنب بعض بعلم كل دولة (الدولة تُعرف من مفتاح الرقم)؛ اتركه فارغاً لإخفائه" }), t("email", "البريد"), t("city", "المدينة / العنوان"), t("hours", "ساعات العمل"),
       t("cr", "السجل التجاري"), t("license", "رقم ترخيص السياحة"),
       t("social.instagram", "إنستغرام"), t("social.x", "منصة X"), t("social.tiktok", "تيك توك"), t("social.snapchat", "سناب شات"),
       t("priceIncludes", "السعر يشمل", { type: "textarea" }), t("priceExcludes", "السعر لا يشمل", { type: "textarea" }),
       t("footerNote", "نص الفوتر", { type: "textarea" }), t("disclaimer", "إخلاء المسؤولية", { type: "textarea" }),
+    ],
+  },
+  images: {
+    label: "صور الموقع",
+    fields: [
+      t("hero", "صورة الصفحة الرئيسية", { type: "image", hint: "خلفية أول قسم في الرئيسية. يُفضّل صورة عرضية 1920 بكسل أو أكبر" }),
+      t("services", "صورة صفحة الخدمات", { type: "image" }), t("destinations", "صورة صفحة الوجهات", { type: "image" }),
+      t("process", "صورة صفحة خطوات العمل", { type: "image" }), t("about", "صورة صفحة من نحن", { type: "image" }),
+      t("faq", "صورة صفحة الأسئلة", { type: "image" }), t("contact", "صورة صفحة التواصل", { type: "image" }),
     ],
   },
   about: {

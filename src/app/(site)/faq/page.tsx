@@ -12,12 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function FaqPage() {
   const t = await getT();
-  const { faq } = await getLocalContent();
+  const { faq, images } = await getLocalContent();
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageHero image="/img/p08.jpg" eyebrow="Help center" title={t("مركز المساعدة", "Help center")} text={t("ابحث في الأسئلة أو تصفح حسب التصنيف. إجابات صريحة بلا مجاملات.", "Search the questions or browse by category. Straight answers, no sugar-coating.")} />
+      <PageHero image={images?.faq || "/img/p08.jpg"} eyebrow="Help center" title={t("مركز المساعدة", "Help center")} text={t("ابحث في الأسئلة أو تصفح حسب التصنيف. إجابات صريحة بلا مجاملات.", "Search the questions or browse by category. Straight answers, no sugar-coating.")} />
       <section className="py-16 md:py-24"><div className="container-x"><FaqExplorer /></div></section>
     </>
   );

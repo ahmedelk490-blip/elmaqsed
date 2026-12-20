@@ -16,10 +16,10 @@ const before = [["جواز سفر ساري لأكثر من 6 أشهر", "A passp
 
 export default async function ProcessPage() {
   const t = await getT();
-  const { site } = await getLocalContent();
+  const { site, images } = await getLocalContent();
   return (
     <>
-      <PageHero image="/img/p05.jpg" eyebrow="How it works" title={t("خط واحد… من أول رسالة إلى ختم الجواز", "One line… from the first message to the passport stamp")} text={t("خمس محطات واضحة. في كل محطة تعرف بالضبط ما الذي يحدث، وما المطلوب منك، وكم يستغرق.", "Five clear stops. At each one you know exactly what is happening, what we need from you, and how long it takes.")} />
+      <PageHero image={images?.process || "/img/p05.jpg"} eyebrow="How it works" title={t("خط واحد… من أول رسالة إلى ختم الجواز", "One line… from the first message to the passport stamp")} text={t("خمس محطات واضحة. في كل محطة تعرف بالضبط ما الذي يحدث، وما المطلوب منك، وكم يستغرق.", "Five clear stops. At each one you know exactly what is happening, what we need from you, and how long it takes.")} />
       <section className="py-16 md:py-24"><div className="container-x"><RouteLine /></div></section>
       <section className="pb-24">
         <Reveal className="container-x grid gap-6 md:grid-cols-2">
