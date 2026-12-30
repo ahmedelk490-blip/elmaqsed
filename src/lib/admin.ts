@@ -45,7 +45,11 @@ export const collections: Record<string, Coll> = {
   nav: { label: "القائمة الرئيسية", single: "رابط", title: "label", fields: [t("label", "النص"), t("href", "الرابط", { hint: "مثل /services" })] },
 };
 
-export const singles: Record<string, { label: string; fields: Field[] }> = {
+import { LEGAL_DEFAULT } from "./legal";
+
+const LEGAL_HINT = "سطر لكل فقرة. ابدأ السطر بـ # ليظهر كعنوان. اترك الخانة فارغة لعرض النص الأصلي";
+
+export const singles: Record<string, { label: string; fields: Field[]; defaults?: Record<string, unknown> }> = {
   site: {
     label: "إعدادات الموقع",
     fields: [
@@ -75,6 +79,15 @@ export const singles: Record<string, { label: string; fields: Field[] }> = {
       t("look.pagesBright", "سطوع صور باقي الصفحات", { type: "range", min: 60, max: 160, def: 100 }),
       t("look.pagesSat", "قوة ألوان صور باقي الصفحات", { type: "range", min: 40, max: 180, def: 100 }),
       t("look.pagesDim", "تعتيم أسفل صور باقي الصفحات", { type: "range", min: 0, max: 100, def: 75 }),
+    ],
+  },
+  legal: {
+    label: "الشروط والأحكام والسياسات",
+    defaults: LEGAL_DEFAULT,
+    fields: [
+      t("terms", "الشروط والأحكام", { type: "lines", hint: LEGAL_HINT }), t("refund", "سياسة الإلغاء والاسترداد", { type: "lines", hint: LEGAL_HINT + ". اكتب هنا نسب الاسترداد ومواعيد الإلغاء المعتمدة لديكم" }),
+      t("privacy", "سياسة الخصوصية", { type: "lines", hint: LEGAL_HINT }),
+      t("termsEn", "Terms and conditions (English)", { type: "lines" }), t("refundEn", "Refund policy (English)", { type: "lines" }), t("privacyEn", "Privacy policy (English)", { type: "lines" }),
     ],
   },
   about: {

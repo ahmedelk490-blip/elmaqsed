@@ -111,6 +111,45 @@ export default function Destinations() {
     return () => io.disconnect();
   }, []);
 
+  // phones and tablets: swipe a row left or right by hand; it keeps drifting after the finger lifts
+  useEffect(() => {
+    const rows = Array.from(ref.current?.querySelectorAll<HTMLElement>(".mrow") ?? []);
+    const offs = rows.map((row) => {
+      const track = row.querySelector<HTMLElement>(".mtrack");
+      if (!track) return () => {};
+      let on = false, lastX = 0, startY = 0, moved = 0, dragged = false;
+      const anim = () => track.getAnimations()[0];
+      const down = (e: PointerEvent) => { on = true; lastX = e.clientX; startY = e.clientY; moved = 0; dragged = false; };
+      const move = (e: PointerEvent) => {
+        const a = anim();
+        if (!on || !a) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX; moved += dx;
+        if (!dragged && Math.abs(moved) < 6) return;
+        if (!dragged && Math.abs(e.clientY - startY) > Math.abs(moved)) { on = false; return; } // vertical scroll, leave it to the page
+        dragged = true;
+        a.pause();
+        const total = Number(a.effect?.getComputedTiming().duration) || 0, half = track.scrollWidth / 2;
+        if (!total || !half) return;
+        const rev = getComputedStyle(track).animationDirection === "reverse";
+        const dt = (dx / half) * total * (rev ? 1 : -1);
+        a.currentTime = (((Number(a.currentTime) || 0) + dt) % total + total) % total;
+      };
+      const up = () => { if (!on && !dragged) return; on = false; if (dragged) { anim()?.play(); setTimeout(() => { dragged = false; }, 0); } };
+      const click = (e: MouseEvent) => { if (dragged) { e.preventDefault(); e.stopPropagation(); } };
+      row.addEventListener("pointerdown", down);
+      row.addEventListener("pointermove", move);
+      row.addEventListener("pointerup", up);
+      row.addEventListener("pointercancel", up);
+      row.addEventListener("click", click, true);
+      return () => {
+        row.removeEventListener("pointerdown", down); row.removeEventListener("pointermove", move);
+        row.removeEventListener("pointerup", up); row.removeEventListener("pointercancel", up); row.removeEventListener("click", click, true);
+      };
+    });
+    return () => offs.forEach((f) => f());
+  }, [g, list]);
+
   // one card forward / back: moves the CSS glide's clock smoothly, the row keeps gliding afterwards
   const nudge = (dir: 1 | -1) => {
     ctl.current.dir = dir; // from now on the row glides this way

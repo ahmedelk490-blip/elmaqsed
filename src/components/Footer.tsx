@@ -72,6 +72,11 @@ export default async function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center gap-4 py-7 text-center text-sm pb-56 lg:pb-7 md:flex-row md:justify-between md:text-start">
           <p className="text-mist/55">© {new Date().getFullYear()} · {t("جميع الحقوق محفوظة", "All rights reserved")}</p>
+          <nav aria-label={t("السياسات", "Policies")} className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-mist/70">
+            <Link href="/terms" className="hover:text-white">{t("الشروط والأحكام", "Terms")}</Link>
+            <Link href="/terms#refund" className="hover:text-white">{t("سياسة الاسترداد", "Refund policy")}</Link>
+            <Link href="/terms#privacy" className="hover:text-white">{t("سياسة الخصوصية", "Privacy policy")}</Link>
+          </nav>
 
         </div>
       </div>

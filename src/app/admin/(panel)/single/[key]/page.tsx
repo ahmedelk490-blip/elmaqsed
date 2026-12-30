@@ -12,7 +12,9 @@ export default async function SinglePage({ params, searchParams }: { params: Pro
   const def = singles[key];
   if (!def) notFound();
   const c = await getContent();
-  const values = (c as unknown as Record<string, Record<string, unknown>>)[key] ?? {};
+  const stored = (c as unknown as Record<string, Record<string, unknown>>)[key] ?? {};
+  // empty parts show their starting text, so the client edits it instead of a blank box
+  const values = { ...def.defaults, ...Object.fromEntries(Object.entries(stored).filter(([, v]) => !(Array.isArray(v) && !v.length))) };
   return (
     <form action={saveSingle.bind(null, key)}>
       <div className="mb-6 flex items-center justify-between">
